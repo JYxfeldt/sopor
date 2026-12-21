@@ -55,7 +55,7 @@ describe('classifyWasteTypes', () => {
     expect(rows.map((r) => [r.wasteType, r.status, r.fractions])).toEqual([
       ['Restavfall', 'känd', ['rest']],
       ['Fyrfack 1', 'känd', ['karl']],
-      ['Kärl 2', 'känd', ['rest', 'plast', 'glas']],
+      ['Kärl 2', 'känd', ['rest', 'plast', 'glas-farg', 'glas-ofarg']],
       ['Trädgårdsavfall', 'känd', ['karl']],
       ['Grovavfall', 'okänd', ['karl']],
       ['Slam', 'hoppas över', []],

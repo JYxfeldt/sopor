@@ -29,6 +29,10 @@
     --color-frac-plast-bg: var(--frac-plast-bg);
     --color-frac-glas: var(--frac-glas);
     --color-frac-glas-bg: var(--frac-glas-bg);
+    --color-frac-glas-farg: var(--frac-glas-farg);
+    --color-frac-glas-farg-bg: var(--frac-glas-farg-bg);
+    --color-frac-glas-ofarg: var(--frac-glas-ofarg);
+    --color-frac-glas-ofarg-bg: var(--frac-glas-ofarg-bg);
     --color-frac-metall: var(--frac-metall);
     --color-frac-metall-bg: var(--frac-metall-bg);
     --font-heading: 'Fredoka', var(--font-sans);
@@ -93,6 +97,10 @@
     --frac-plast-bg: #FAE6DD;
     --frac-glas: #1F6A7A;
     --frac-glas-bg: #DDEFF2;
+    --frac-glas-farg: #3F6B2A;
+    --frac-glas-farg-bg: #E4EEDC;
+    --frac-glas-ofarg: #2B7A8E;
+    --frac-glas-ofarg-bg: #E3F1F5;
     --frac-metall: #6B4F7A;
     --frac-metall-bg: #EEE6F1;
     /* shadcn-variabler mappade till designens tokens */
@@ -144,6 +152,10 @@
     --frac-plast-bg: #3D241B;
     --frac-glas: #72C6D6;
     --frac-glas-bg: #173238;
+    --frac-glas-farg: #9CCB7E;
+    --frac-glas-farg-bg: #22301B;
+    --frac-glas-ofarg: #8FD3E3;
+    --frac-glas-ofarg-bg: #1B3640;
     --frac-metall: #C6A9D6;
     --frac-metall-bg: #2E2436;
     /* shadcn-variabler mappade till designens tokens */

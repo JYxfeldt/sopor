@@ -191,7 +191,7 @@ describe('edpSchedule', () => {
     const byDate = Object.fromEntries(s.events.map((e) => [e.date, e]))
     expect(byDate['2026-11-04']).toMatchObject({ fractions: ['plast', 'metall'], estimated: false })
     expect(byDate['2026-11-05']).toMatchObject({ fractions: ['rest', 'papper', 'tidningar', 'mat'], estimated: false })
-    expect(byDate['2026-11-11']).toMatchObject({ fractions: ['plast', 'glas'], estimated: true })
+    expect(byDate['2026-11-11']).toMatchObject({ fractions: ['plast', 'glas-farg', 'glas-ofarg'], estimated: true })
     expect(byDate['2026-11-12']).toMatchObject({ fractions: ['rest', 'papper', 'mat'], estimated: true })
     expect(s.updatedAt).toBe('2026-10-30')
   })
@@ -223,7 +223,7 @@ describe('edpSchedule', () => {
 
   it('visar fraktionerna i Uppsalas fyrfackskärl', async () => {
     const s = await edpSchedule('https://x', 'x (1)', fakeFetch(fixture('uppsala-fyrfack-schedule.json')), NOW)
-    expect(s.events[0]).toMatchObject({ date: '2026-11-11', fractions: ['rest', 'papper', 'plast', 'glas', 'metall', 'tidningar', 'mat'] })
+    expect(s.events[0]).toMatchObject({ date: '2026-11-11', fractions: ['rest', 'papper', 'plast', 'glas-farg', 'glas-ofarg', 'metall', 'tidningar', 'mat'] })
     expect(s.events[0].labels).toBeUndefined()
     expect(s.events[1]).toMatchObject({ date: '2026-11-25', fractions: ['papper', 'metall', 'tidningar', 'mat'] })
   })

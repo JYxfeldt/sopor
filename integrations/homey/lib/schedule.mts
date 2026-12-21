@@ -20,7 +20,17 @@ export function fractionName(schedule: SoporSchedule, id: string): string {
 }
 
 /** Fraktionerna som har en kryssruta i enheternas inställningar. */
-export const KNOWN_FRACTIONS = ['rest', 'mat', 'papper', 'plast', 'glas', 'metall', 'tidningar', 'karl']
+export const KNOWN_FRACTIONS = ['rest', 'mat', 'papper', 'plast', 'glas', 'glas-farg', 'glas-ofarg', 'metall', 'tidningar', 'karl']
+
+/**
+ * "Glas" i inställningarna gäller allt glas, så att en kryssruta som sattes innan färgat och
+ * ofärgat glas fick egna id fortsätter gälla när källan börjar skilja dem åt.
+ */
+const PARENT: Record<string, string> = { 'glas-farg': 'glas', 'glas-ofarg': 'glas' }
+
+/** Är fraktionens kryssruta (eller dess överordnade, för färgat och ofärgat glas) satt till `value`? */
+export const settingIs = (settings: Record<string, unknown>, prefix: string, id: string, value: boolean) =>
+  settings[`${prefix}_${id}`] === value || (id in PARENT && settings[`${prefix}_${PARENT[id]}`] === value)
 
 /** Id för "någon fraktion" i flödeskortens autocomplete. */
 export const ANY = '*'
