@@ -10,8 +10,8 @@ describe('mapWasteType', () => {
     // Borlänge Energi har ett eget kärl för wellpapp.
     ['Wellpapp', 'papper'],
     ['Plastförp.', 'plast'],
-    ['Glasförp.färg', 'glas'],
-    ['Glasförp.ofärg', 'glas'],
+    ['Glasförp.färg', 'glas-farg'],
+    ['Glasförp.ofärg', 'glas-ofarg'],
     ['Metallförp.', 'metall'],
     ['Tidningar', 'tidningar'],
     // Kungälv (säckar med osorterat) och Boden (brännbart kärl bredvid matavfallskärlet)
@@ -47,8 +47,8 @@ describe('mapWasteType', () => {
 
   it('läser NSR:s avfallstyper', () => {
     expect(mapWasteType('KÄRL 1', '', 'fyrfack')).toEqual({ fractions: ['karl'], label: 'Fyrfackskärl 1' })
-    expect(mapWasteType('Färgat glas')).toEqual({ fractions: ['glas'] })
-    expect(mapWasteType('Ofärgat glas')).toEqual({ fractions: ['glas'] })
+    expect(mapWasteType('Färgat glas')).toEqual({ fractions: ['glas-farg'] })
+    expect(mapWasteType('Ofärgat glas')).toEqual({ fractions: ['glas-ofarg'] })
     expect(mapWasteType('Blandglas')).toEqual({ fractions: ['glas'] })
     expect(mapWasteType('Mat + Rest')).toEqual({ fractions: ['mat', 'rest'] })
     expect(mapWasteType('Mat & Restavfall')).toEqual({ fractions: ['mat', 'rest'] })
@@ -63,7 +63,7 @@ describe('mapWasteType', () => {
 
   it('läser Roslagsvattens förpackningar', () => {
     expect(mapWasteType('Pappersförp.')).toEqual({ fractions: ['papper'] })
-    expect(mapWasteType('Glasförp.ofärg')).toEqual({ fractions: ['glas'] })
+    expect(mapWasteType('Glasförp.ofärg')).toEqual({ fractions: ['glas-ofarg'] })
     expect(mapWasteType('Metallförp.')).toEqual({ fractions: ['metall'] })
   })
 
@@ -77,7 +77,7 @@ describe('mapWasteType', () => {
     expect(mapWasteType('Brä/Mat')).toEqual({ fractions: ['rest', 'mat'] })
     expect(mapWasteType('Pappersförp')).toEqual({ fractions: ['papper'] })
     expect(mapWasteType('Metallförp')).toEqual({ fractions: ['metall'] })
-    expect(mapWasteType('Färgat Glas')).toEqual({ fractions: ['glas'] })
+    expect(mapWasteType('Färgat Glas')).toEqual({ fractions: ['glas-farg'] })
     expect(mapWasteType('Kärl1', '', 'Fyrfack kärl 1 Plast och Pappersförpackningar')).toEqual({ fractions: ['karl'], label: 'Fyrfackskärl 1' })
     expect(mapWasteType('Kärl 2', '', 'Fyrfack 370 liter, Kärl 2 var 4:e vecka')).toEqual({ fractions: ['karl'], label: 'Fyrfackskärl 2' })
   })
@@ -106,8 +106,16 @@ describe('mapWasteType', () => {
       fractions: ['mat', 'papper', 'tidningar', 'metall'],
     })
     expect(mapWasteType('Kärl 2', '', 'Kärl 2, RE PL GF GO. 370L var fjärde vecka')).toEqual({
-      fractions: ['rest', 'plast', 'glas'],
+      fractions: ['rest', 'plast', 'glas-farg', 'glas-ofarg'],
     })
+  })
+
+  it('skiljer färgat och ofärgat glas, och låter övrigt glas vara glas', () => {
+    expect(mapWasteType('Glas ofärgat')).toEqual({ fractions: ['glas-ofarg'] })
+    expect(mapWasteType('Glas färgat')).toEqual({ fractions: ['glas-farg'] })
+    expect(mapWasteType('Glas')).toEqual({ fractions: ['glas'] })
+    expect(mapWasteType('Glasförp.')).toEqual({ fractions: ['glas'] })
+    expect(mapWasteType('Glas/Metall')).toEqual({ fractions: ['glas', 'metall'] })
   })
 
   it('gissar inte när en kod är okänd', () => {

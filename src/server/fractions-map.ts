@@ -12,9 +12,13 @@ const PATTERNS: [RegExp, FractionId][] = [
   // Borlänge Energi har ett eget kärl för wellpapp, som är pappersförpackningar.
   [/^wellpapp/, 'papper'],
   [/^plast/, 'plast'],
+  // Källor som skiljer glasen åt: "Färgat glas", "Ofärgat glas", "Glasförp.ofärg", "Glas ofärgat".
+  // Ofärgat kommer först, eftersom "färg" ingår i "ofärg".
+  [/^(?:ofärgat\s+glas|glas\S*[\s.,]*ofärg)/, 'glas-ofarg'],
+  [/^(?:färgat\s+glas|glas\S*[\s.,]*färg)/, 'glas-farg'],
   [/^glas/, 'glas'],
-  // NSR: "Färgat glas", "Ofärgat glas", "Blandglas"
-  [/^(?:o?färgat |bland)glas/, 'glas'],
+  // NSR: "Blandglas"
+  [/^blandglas/, 'glas'],
   // "Metal" i Danderyds "Glas/Glas/Metal"
   [/^metal/, 'metall'],
   // "Tidn." i NSR:s "Tidn./glas/metall"
@@ -38,8 +42,8 @@ const CODES: Record<string, FractionId> = {
   MA: 'mat',
   PA: 'papper',
   PL: 'plast',
-  GF: 'glas',
-  GO: 'glas',
+  GF: 'glas-farg',
+  GO: 'glas-ofarg',
   ME: 'metall',
   TI: 'tidningar',
 }

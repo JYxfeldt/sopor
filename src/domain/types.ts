@@ -1,6 +1,6 @@
 import type { SourceMessage } from './messages.js'
 
-export type FractionId = 'rest' | 'mat' | 'papper' | 'plast' | 'glas' | 'metall' | 'tidningar' | 'karl'
+export type FractionId = 'rest' | 'mat' | 'papper' | 'plast' | 'glas' | 'glas-farg' | 'glas-ofarg' | 'metall' | 'tidningar' | 'karl'
 
 export interface Address {
   id: string

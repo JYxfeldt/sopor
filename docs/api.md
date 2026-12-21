@@ -275,12 +275,12 @@ För ett område (`address.selection` är `"area"`) har svaret `area`, samma upp
 
 Vissa källor, till exempel Avesta och Säter, publicerar schemat en period i taget. Då är `schedule.until` sista dagen som gäller, och `reason` förklarar varför, till exempel `"Avesta Vatten publicerar hämtschemat ett år i taget."`. Sista hämtningen kan ligga före `until`. Är `events` tom efter `until` har källan inte publicerat nästa period än, och datumen kommer när den gör det. Kalenderprenumerationen fylls på av sig själv. Använd inte sista datumet i `events` som slut, eftersom en källa kan skicka bara de närmaste hämtningarna fast schemat fortsätter.
 
-Fraktions-id är en öppen mängd. De som finns i dag är `rest`, `mat`, `papper`, `plast`, `glas`, `metall`, `tidningar` och `karl` (kärl med flera fraktioner), men fler kan tillkomma. Visa okända id med `name` ur `fractions` (eller id:t självt) i stället för att krascha.
+Fraktions-id är en öppen mängd. De som finns i dag är `rest`, `mat`, `papper`, `plast`, `glas`, `glas-farg`, `glas-ofarg`, `metall`, `tidningar` och `karl` (kärl med flera fraktioner), men fler kan tillkomma. Glas har tre id: `glas-farg` och `glas-ofarg` för källor som skiljer färgat och ofärgat glas åt, och `glas` för källor som inte gör det. En källa kan alltså byta från `glas` till de två andra när den börjar skilja dem åt. Visa okända id med `name` ur `fractions` (eller id:t självt) i stället för att krascha.
 
 ## Stabilitet i v1
 
 - Fält får läggas till. Befintliga fält tas aldrig bort, byter aldrig namn och byter aldrig betydelse.
-- Fraktions-id (`rest`, `mat`, `papper`, `plast`, `glas`, `metall`, `tidningar`, `karl`) är fasta. Nya kan tillkomma, och konsumenter ska klara okända id.
+- Fraktions-id (`rest`, `mat`, `papper`, `plast`, `glas`, `glas-farg`, `glas-ofarg`, `metall`, `tidningar`, `karl`) är fasta. Nya kan tillkomma, och konsumenter ska klara okända id.
 - Fält utan värde skickas som `null`, så att sökvägar i mallar och flödeskort är förutsägbara.
 - Ett brytande byte blir `v2` bredvid `v1`.
 

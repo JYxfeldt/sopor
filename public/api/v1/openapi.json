@@ -1296,7 +1296,7 @@
         "properties": {
           "fraction": {
             "type": "string",
-            "description": "Fraktionens id, t.ex. rest, mat, papper, plast, glas, metall, tidningar eller karl (kärl med flera fraktioner). Nya id kan tillkomma i v1, så okända id ska hanteras (visa id:t eller ett allmänt namn). Nyckeln finns i fractions i samma svar."
+            "description": "Fraktionens id, t.ex. rest, mat, papper, plast, glas, glas-farg, glas-ofarg, metall, tidningar eller karl (kärl med flera fraktioner). Nya id kan tillkomma i v1, så okända id ska hanteras (visa id:t eller ett allmänt namn). Nyckeln finns i fractions i samma svar."
           },
           "name": {
             "type": "string",
@@ -1365,7 +1365,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "description": "Fraktionens id, t.ex. rest, mat, papper, plast, glas, metall, tidningar eller karl (kärl med flera fraktioner). Nya id kan tillkomma i v1, så okända id ska hanteras (visa id:t eller ett allmänt namn). Nyckeln finns i fractions i samma svar."
+              "description": "Fraktionens id, t.ex. rest, mat, papper, plast, glas, glas-farg, glas-ofarg, metall, tidningar eller karl (kärl med flera fraktioner). Nya id kan tillkomma i v1, så okända id ska hanteras (visa id:t eller ett allmänt namn). Nyckeln finns i fractions i samma svar."
             },
             "description": "Fraktionerna som hämtas den dagen."
           },
@@ -1432,7 +1432,7 @@
         "properties": {
           "fraction": {
             "type": "string",
-            "description": "Fraktionens id, t.ex. rest, mat, papper, plast, glas, metall, tidningar eller karl (kärl med flera fraktioner). Nya id kan tillkomma i v1, så okända id ska hanteras (visa id:t eller ett allmänt namn). Nyckeln finns i fractions i samma svar."
+            "description": "Fraktionens id, t.ex. rest, mat, papper, plast, glas, glas-farg, glas-ofarg, metall, tidningar eller karl (kärl med flera fraktioner). Nya id kan tillkomma i v1, så okända id ska hanteras (visa id:t eller ett allmänt namn). Nyckeln finns i fractions i samma svar."
           },
           "sizeLiters": {
             "type": [

@@ -130,7 +130,7 @@ describe('borlangeSchedule', () => {
       { date: '2026-11-05', fractions: ['plast'], estimated: false },
       { date: '2026-11-06', fractions: ['rest', 'mat'], estimated: false },
       { date: '2026-11-09', fractions: ['papper', 'metall'], estimated: false },
-      { date: '2026-11-27', fractions: ['glas'], estimated: false },
+      { date: '2026-11-27', fractions: ['glas-farg', 'glas-ofarg'], estimated: false },
     ])
   })
 
@@ -169,8 +169,8 @@ describe('fraktionerna', () => {
     ['Plastförpackningar', ['plast']],
     ['Metallförpackningar', ['metall']],
     ['Tidningar', ['tidningar']],
-    ['Ofärgat glas', ['glas']],
-    ['Färgat glas', ['glas']],
+    ['Ofärgat glas', ['glas-ofarg']],
+    ['Färgat glas', ['glas-farg']],
   ])('%s', (text, fractions) => {
     expect(mapWasteType(text)).toEqual({ fractions })
   })

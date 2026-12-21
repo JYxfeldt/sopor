@@ -16,7 +16,7 @@ function value(selector: string, token: string): string | undefined {
   return block(selector).match(new RegExp(`--${token}:\\s*([^;]+);`))?.[1].trim()
 }
 
-const FRACTIONS = ['rest', 'mat', 'papper', 'plast', 'glas', 'metall']
+const FRACTIONS = ['rest', 'mat', 'papper', 'plast', 'glas', 'glas-farg', 'glas-ofarg', 'metall']
 const TOKENS = [
   'bg', 'bg-2', 'surface', 'surface-2', 'border', 'text', 'text-2', 'primary', 'on-primary',
   'brand', 'brand-soft', 'brand-text', 'earth', 'earth-soft', 'warn', 'warn-bg', 'card-overlay',

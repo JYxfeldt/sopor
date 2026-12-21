@@ -2,7 +2,7 @@
 
 import type { SoporSchedule } from './api.mjs'
 import { daysBetween, type Lang } from './dates.mjs'
-import { KNOWN_FRACTIONS, formatNext, fractionIds, joinShort, withoutFractions } from './schedule.mjs'
+import { KNOWN_FRACTIONS, formatNext, fractionIds, joinShort, settingIs, withoutFractions } from './schedule.mjs'
 import { TEXTS } from './texts.mjs'
 
 /** Ikonerna i drivers/karl/assets/icons. "standard" är drivrutinens egen ikon. */
@@ -10,7 +10,7 @@ const ICONS = ['rest', 'mat', 'papper', 'plast', 'glas', 'metall', 'tidningar']
 
 /** Kärlets avfallstyper: de ikryssade kända typerna och de okända som valdes vid parningen. */
 export function binFractions(settings: Record<string, unknown>, stored: string[]): string[] {
-  const known = KNOWN_FRACTIONS.filter((id) => settings[`ingar_${id}`] === true)
+  const known = KNOWN_FRACTIONS.filter((id) => settingIs(settings, 'ingar', id, true))
   return [...known, ...stored.filter((id) => !KNOWN_FRACTIONS.includes(id))]
 }
 
@@ -53,7 +53,9 @@ export function suggestedName(schedule: SoporSchedule, fractions: string[]): str
 /** En avfallstyp ger dess ikon, flera (eller kärl med flera fack) ger flerfack. */
 export function suggestedIcon(fractions: string[]): string {
   if (fractions.length > 1 || fractions.includes('karl')) return 'flerfack'
-  return fractions.length && ICONS.includes(fractions[0]) ? fractions[0] : 'standard'
+  // Färgat och ofärgat glas delar glasets ikon.
+  const icon = fractions[0]?.startsWith('glas-') ? 'glas' : fractions[0]
+  return icon && ICONS.includes(icon) ? icon : 'standard'
 }
 
 /** Ikonens sökväg för `Homey.createDevice`, relativ till drivers/karl/assets. Standard är drivrutinens ikon. */

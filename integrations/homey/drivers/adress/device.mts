@@ -4,7 +4,7 @@ import { SoporError, type SoporSchedule } from '../../lib/api.mjs'
 import { addDays, languageOf, shortDate, stockholmTime, todayInStockholm } from '../../lib/dates.mjs'
 import { activeMessages, newMessages, successors, warningText } from '../../lib/messages.mjs'
 import { REMINDER_TIMES, isValidTime, reminderDue } from '../../lib/reminder.mjs'
-import { KNOWN_FRACTIONS, changeText, collectedOn, daysToNext, fractionIds, fractionName, fractionsOn, nextText, scheduleChanges, summary, tomorrowText, withoutFractions } from '../../lib/schedule.mjs'
+import { KNOWN_FRACTIONS, settingIs, changeText, collectedOn, daysToNext, fractionIds, fractionName, fractionsOn, nextText, scheduleChanges, summary, tomorrowText, withoutFractions } from '../../lib/schedule.mjs'
 
 const TICK_MS = 15 * 60_000
 const REMINDER_TICK_MS = 60_000
@@ -117,7 +117,7 @@ export default class AddressDevice extends Homey.Device {
   }
 
   private hiddenFractions(settings: Record<string, unknown>): string[] {
-    return KNOWN_FRACTIONS.filter((id) => settings[`visa_${id}`] === false)
+    return KNOWN_FRACTIONS.filter((id) => settingIs(settings, 'visa', id, false))
   }
 
   /** Hämtar när det är dags, och räknar alltid om texterna, så att "i dag" byts vid midnatt. */

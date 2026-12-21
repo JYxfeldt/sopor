@@ -120,8 +120,26 @@
           "id": "visa_glas",
           "type": "checkbox",
           "label": {
-            "en": "Glass",
-            "sv": "Glas"
+            "en": "Glass (coloured and clear)",
+            "sv": "Glas (färgat och ofärgat)"
+          },
+          "value": true
+        },
+        {
+          "id": "visa_glas-farg",
+          "type": "checkbox",
+          "label": {
+            "en": "Coloured glass",
+            "sv": "Färgat glas"
+          },
+          "value": true
+        },
+        {
+          "id": "visa_glas-ofarg",
+          "type": "checkbox",
+          "label": {
+            "en": "Clear glass",
+            "sv": "Ofärgat glas"
           },
           "value": true
         },

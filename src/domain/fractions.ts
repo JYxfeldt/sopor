@@ -21,6 +21,9 @@ export const FRACTIONS: Record<FractionId, FractionInfo> = {
   papper: { id: 'papper', name: 'Pappersförpackningar', short: 'Papper', icon: 'package', color: '#2E5E86', order: 1 },
   plast: { id: 'plast', name: 'Plastförpackningar', short: 'Plast', icon: 'cup-soda', color: '#A8431F', order: 2 },
   glas: { id: 'glas', name: 'Glas', short: 'Glas', icon: 'wine', color: '#1F6A7A', order: 3 },
+  /** Källor som skiljer färgat och ofärgat glas åt. `glas` står kvar för källor som inte gör det. */
+  'glas-farg': { id: 'glas-farg', name: 'Färgat glas', short: 'Färgat glas', icon: 'wine', color: '#3F6B2A', order: 3.1 },
+  'glas-ofarg': { id: 'glas-ofarg', name: 'Ofärgat glas', short: 'Ofärgat glas', icon: 'wine', color: '#2B7A8E', order: 3.2 },
   metall: { id: 'metall', name: 'Metall', short: 'Metall', icon: 'cylinder', color: '#6B4F7A', order: 4 },
   tidningar: { id: 'tidningar', name: 'Tidningar', short: 'Tidn.', icon: 'newspaper', color: '#2E5E86', order: 5 },
   /** Kärl med flera fraktioner (fyrfack m.m.). Visas med källans egen text. */

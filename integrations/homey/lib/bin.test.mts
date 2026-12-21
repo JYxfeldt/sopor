@@ -30,8 +30,20 @@ describe('kärlets avfallstyper', () => {
     expect(binFractions(settings, ['rest', 'kompost'])).toEqual(['mat', 'plast', 'kompost'])
   })
 
+  it('låter "Glas" gälla färgat och ofärgat glas, så att äldre kärl fortsätter tömmas', () => {
+    expect(binFractions({ ingar_glas: true }, [])).toEqual(['glas', 'glas-farg', 'glas-ofarg'])
+    expect(binFractions({ 'ingar_glas-farg': true }, [])).toEqual(['glas-farg'])
+  })
+
   it('är tom när inget är valt', () => {
     expect(binFractions({}, [])).toEqual([])
+  })
+})
+
+describe('kärlets ikon', () => {
+  it('ger färgat och ofärgat glas glasets ikon', () => {
+    expect(suggestedIcon(['glas-farg'])).toBe('glas')
+    expect(suggestedIcon(['glas-ofarg'])).toBe('glas')
   })
 })
 

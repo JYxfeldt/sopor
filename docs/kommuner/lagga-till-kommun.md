@@ -118,7 +118,7 @@ Gäller bara statiska källor (B). Källor med områdesval har `omraden.json` i 
 }
 ```
 
-- `fractions` får vara `rest`, `mat`, `papper`, `plast`, `glas`, `metall`, `tidningar` eller `karl` (kärl med flera fraktioner, som fyrfack). Listan finns i `src/domain/fractions.ts`.
+- `fractions` får vara `rest`, `mat`, `papper`, `plast`, `glas`, `glas-farg`, `glas-ofarg`, `metall`, `tidningar` eller `karl` (kärl med flera fraktioner, som fyrfack). Listan finns i `src/domain/fractions.ts`.
 - `bins` är valfritt och visas inte på sajten, eftersom vi inte vet vilket abonnemang varje hushåll har.
 - Avvikelser, till exempel vid helgdagar, skrivs in som de står i kommunens schema. Sopor räknar inte ut helgdagar själv.
 - `validFrom` och `validTo` anger vilka datum filen gäller. Ett schema kan gå över årsskiftet.
